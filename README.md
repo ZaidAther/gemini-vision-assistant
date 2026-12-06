@@ -46,7 +46,7 @@ structured reasoning** for two automotive scenarios:
 - **Grounding prompts.** System prompts tell the model to report only what is visible, to state uncertainty, and never to identify people.
 - **Image preprocessing.** EXIF rotation is fixed, images are converted to RGB, resized to a bounded size and re-encoded as JPEG. This means smaller payloads and faster responses on the free tier.
 - **Resilience.** Automatic retry with exponential backoff on rate limits and 5xx errors, and clear error messages in the UI.
-- **Measured, not guessed.** An evaluation tool scores risk accuracy, traffic-light accuracy and object recall against hand labels. It was used to find and fix a prompt weakness (see [Evaluation](#-evaluation)).
+- **Measured, not guessed.** An evaluation tool scores risk accuracy, traffic-light accuracy and object recall against hand labels. It was used to find and fix a prompt weakness, then checked on a held-out set labelled in advance (see [Evaluation](#-evaluation)).
 - **Tested offline.** Unit tests use a fake provider, so CI runs without an API key. GitHub Actions runs `ruff` and `pytest`.
 - **Polished UI.** A custom design system in [`ui.py`](ui.py): animated 3D hero, glass panels, a HUD camera frame with a scanning line, 3D-tilt tiles, a risk gauge and one-click sample images. All model text is HTML-escaped before it is rendered.
 - **Three ways to use it:** Streamlit web UI, a CLI, or as a Python library.
@@ -219,10 +219,28 @@ I improved the perception prompt in two measured steps:
 
 **Honest caveats:**
 - Risk labels are partly subjective. That's why "within one level" is reported too.
-- The prompt was tuned on this same set, with no held-out split, so expect somewhat lower accuracy on new images.
+- The prompt was tuned on these 18 photos, so the table above is a tuning score. The held-out test below is the fairer number.
 - The remaining errors are mostly borderline low-vs-medium calls.
 
-Raw results: [`results_baseline.json`](eval/results_baseline.json), [`results_checklist.json`](eval/results_checklist.json), [`results_calibrated.json`](eval/results_calibrated.json), [`results_calibrated_run2.json`](eval/results_calibrated_run2.json).
+### Held-out test
+
+To check that v3 wasn't just fitted to the tuning photos, I collected **12 new photos** (tunnels, dense and light fog, rain on the windscreen, dusk, motorway jams, a roundabout, intersections, open highway). I wrote and committed their labels ([`eval/labels_holdout.json`](eval/labels_holdout.json)) *before* the first model run, ran the unchanged v3 prompt **once**, and changed nothing afterwards.
+
+```bash
+python cli.py eval eval/labels_holdout.json
+```
+
+| Metric | Held-out (12 photos, one run) |
+|---|---|
+| Valid structured output | 100% |
+| Risk-level accuracy (exact) | **83%** (10/12) |
+| Risk within one level | 100% |
+| Object recall (must-detect items) | 92% |
+| Mean latency | 2.8 s |
+
+The two misses were both borderline low-vs-medium calls, one in each direction. Traffic through a rain-covered windscreen was rated low (label: medium). A calm highway seen through a windscreen was rated medium (label: low). Twelve photos is a small sample, so read 83% as "in the same range as the tuning score", not as an improvement on it.
+
+Raw results: [`results_holdout.json`](eval/results_holdout.json), [`results_baseline.json`](eval/results_baseline.json), [`results_checklist.json`](eval/results_checklist.json), [`results_calibrated.json`](eval/results_calibrated.json), [`results_calibrated_run2.json`](eval/results_calibrated_run2.json).
 
 ## 🦙 Optional: run locally with Llama 3.2 Vision (no API key)
 
@@ -302,6 +320,7 @@ docker run -p 8501:8501 --env-file .env vision-assistant
 - [x] Voice output for the in-cabin assistant message (browser text-to-speech)
 - [x] Evaluation tool with a labelled image set
 - [x] 18-image evaluation set covering weather, night, flooding and work zones
+- [x] 12-image held-out test set, labelled before the first run
 - [ ] Held-out test split and a larger set (for example, frames from public driving datasets)
 
 ## 📄 License

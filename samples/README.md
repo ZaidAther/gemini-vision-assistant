@@ -35,4 +35,23 @@ The 15 extra photos used by [`eval/labels.json`](../eval/labels.json), all from 
 | `eval/construction_intersection.jpg` | [NB North Avenue at Emery Highway Intersection dashcam](https://commons.wikimedia.org/wiki/File:NB_North_Avenue_at_Emery_Highway_Intersection_dashcam.jpg) | CC BY 4.0 |
 | `eval/work_zone_bridge.jpg` | [Revere Route 16 Over Route 107, March 25, 2011 (5567676321)](https://commons.wikimedia.org/wiki/File:Revere_Route_16_Over_Route_107,_March_25,_2011_(5567676321).jpg) | Public domain |
 
-You can add your own photos here too. Photos in this folder and in `samples/eval/` are git-ignored.
+### Held-out set (`samples/eval/holdout/`)
+
+The 12 photos used by [`eval/labels_holdout.json`](../eval/labels_holdout.json), all from Wikimedia Commons. They were labelled before the first model run and scored once.
+
+| File | Source | License |
+|---|---|---|
+| `eval/holdout/tunnel_truck.jpg` | [Driving through the tunnel (34439364396)](https://commons.wikimedia.org/wiki/File:Driving_through_the_tunnel_%2834439364396%29.jpg) | CC BY 2.0 |
+| `eval/holdout/dense_fog_rural.jpg` | [Road in autumn fog, Germany (Marburg) 2016-10-27](https://commons.wikimedia.org/wiki/File:Road_in_autumn_fog,_Germany_%28Marburg%29_2016-10-27.jpg) | CC BY-SA 4.0 |
+| `eval/holdout/motorway_jam_truck.jpg` | [Traffic congestion on R46 near Olomouc](https://commons.wikimedia.org/wiki/File:Traffic_congestion_on_R46_near_Olomouc.jpg) | CC BY-SA 4.0 |
+| `eval/holdout/rain_windshield_traffic.jpg` | [Cars through rainy windshield (Unsplash)](https://commons.wikimedia.org/wiki/File:Cars_through_rainy_windshield_%28Unsplash%29.jpg) | CC0 |
+| `eval/holdout/clear_interstate.jpg` | [Georgia I75nb MM86.2 dashcam](https://commons.wikimedia.org/wiki/File:Georgia_I75nb_MM86.2_dashcam.jpg) | CC0 |
+| `eval/holdout/dusk_highway.jpg` | [Evening car trip (Unsplash)](https://commons.wikimedia.org/wiki/File:Evening_car_trip_%28Unsplash%29.jpg) | CC0 |
+| `eval/holdout/light_fog_bridge.jpg` | [NB FL SR 19; Fog over Juniper Creek Bridge](https://commons.wikimedia.org/wiki/File:NB_FL_SR_19;_Fog_over_Juniper_Creek_Bridge.jpg) | CC BY-SA 4.0 |
+| `eval/holdout/mall_intersection.jpg` | [SB Norman Dr Home Depot Valdosta Mall entrance Intersection, Valdosta dashcam](https://commons.wikimedia.org/wiki/File:SB_Norman_Dr_Home_Depot_Valdosta_Mall_entrance_Intersection,_Valdosta_dashcam.jpg) | CC0 |
+| `eval/holdout/roundabout_sunny.jpg` | [Safe Driving in Italy (5538596)](https://commons.wikimedia.org/wiki/File:Safe_Driving_in_Italy_%285538596%29.jpg) | Public domain |
+| `eval/holdout/arterial_queue.jpg` | [Traffic congestion - US 11E - Morristown, TN](https://commons.wikimedia.org/wiki/File:Traffic_congestion_-_US_11E_-_Morristown,_TN.jpg) | CC BY-SA 4.0 |
+| `eval/holdout/fog_desert_oncoming.jpg` | [Car on Keys View Road driving through fog (24079400489)](https://commons.wikimedia.org/wiki/File:Car_on_Keys_View_Road_driving_through_fog_%2824079400489%29.jpg) | Public domain |
+| `eval/holdout/highway_windshield.jpg` | [Pacific Highway traffic Springwood L1020775](https://commons.wikimedia.org/wiki/File:Pacific_Highway_traffic_Springwood_L1020775.jpg) | CC BY-SA 4.0 |
+
+You can add your own photos here too. Photos in this folder, `samples/eval/` and `samples/eval/holdout/` are git-ignored.

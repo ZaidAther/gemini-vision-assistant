@@ -1,0 +1,198 @@
+{
+  "metrics": {
+    "samples": 12,
+    "valid_output_rate": 1.0,
+    "risk_accuracy": 0.8333333333333334,
+    "risk_within_one": 1.0,
+    "traffic_light_accuracy": null,
+    "object_recall": 0.9166666666666666,
+    "mean_latency_s": 2.8385102250006944
+  },
+  "samples": [
+    {
+      "image": "../samples/eval/holdout/tunnel_truck.jpg",
+      "ok": true,
+      "latency_s": 3.0711259999952745,
+      "error": null,
+      "risk_expected": "medium",
+      "risk_predicted": "medium",
+      "light_expected": null,
+      "light_predicted": "not_visible",
+      "detect_expected": [
+        "truck",
+        "vehicle"
+      ],
+      "detect_found": [
+        "truck",
+        "vehicle"
+      ]
+    },
+    {
+      "image": "../samples/eval/holdout/dense_fog_rural.jpg",
+      "ok": true,
+      "latency_s": 2.296706700013601,
+      "error": null,
+      "risk_expected": "high",
+      "risk_predicted": "high",
+      "light_expected": null,
+      "light_predicted": "not_visible",
+      "detect_expected": [],
+      "detect_found": []
+    },
+    {
+      "image": "../samples/eval/holdout/motorway_jam_truck.jpg",
+      "ok": true,
+      "latency_s": 2.404777900010231,
+      "error": null,
+      "risk_expected": "medium",
+      "risk_predicted": "medium",
+      "light_expected": null,
+      "light_predicted": "not_visible",
+      "detect_expected": [
+        "truck",
+        "vehicle"
+      ],
+      "detect_found": [
+        "truck",
+        "vehicle"
+      ]
+    },
+    {
+      "image": "../samples/eval/holdout/rain_windshield_traffic.jpg",
+      "ok": true,
+      "latency_s": 2.7979214999941178,
+      "error": null,
+      "risk_expected": "medium",
+      "risk_predicted": "low",
+      "light_expected": null,
+      "light_predicted": "not_visible",
+      "detect_expected": [
+        "vehicle"
+      ],
+      "detect_found": [
+        "vehicle"
+      ]
+    },
+    {
+      "image": "../samples/eval/holdout/clear_interstate.jpg",
+      "ok": true,
+      "latency_s": 2.6543195999984164,
+      "error": null,
+      "risk_expected": "low",
+      "risk_predicted": "low",
+      "light_expected": null,
+      "light_predicted": "not_visible",
+      "detect_expected": [
+        "vehicle"
+      ],
+      "detect_found": [
+        "vehicle"
+      ]
+    },
+    {
+      "image": "../samples/eval/holdout/dusk_highway.jpg",
+      "ok": true,
+      "latency_s": 2.3025538999936543,
+      "error": null,
+      "risk_expected": "low",
+      "risk_predicted": "low",
+      "light_expected": null,
+      "light_predicted": "not_visible",
+      "detect_expected": [],
+      "detect_found": []
+    },
+    {
+      "image": "../samples/eval/holdout/light_fog_bridge.jpg",
+      "ok": true,
+      "latency_s": 3.0264343000017107,
+      "error": null,
+      "risk_expected": "low",
+      "risk_predicted": "low",
+      "light_expected": null,
+      "light_predicted": "not_visible",
+      "detect_expected": [],
+      "detect_found": []
+    },
+    {
+      "image": "../samples/eval/holdout/mall_intersection.jpg",
+      "ok": true,
+      "latency_s": 3.2563675999990664,
+      "error": null,
+      "risk_expected": "low",
+      "risk_predicted": "low",
+      "light_expected": null,
+      "light_predicted": "green",
+      "detect_expected": [
+        "vehicle",
+        "traffic light"
+      ],
+      "detect_found": [
+        "vehicle"
+      ]
+    },
+    {
+      "image": "../samples/eval/holdout/roundabout_sunny.jpg",
+      "ok": true,
+      "latency_s": 3.4207864999916637,
+      "error": null,
+      "risk_expected": "low",
+      "risk_predicted": "low",
+      "light_expected": null,
+      "light_predicted": "not_visible",
+      "detect_expected": [
+        "vehicle"
+      ],
+      "detect_found": [
+        "vehicle"
+      ]
+    },
+    {
+      "image": "../samples/eval/holdout/arterial_queue.jpg",
+      "ok": true,
+      "latency_s": 3.2581027999985963,
+      "error": null,
+      "risk_expected": "medium",
+      "risk_predicted": "medium",
+      "light_expected": null,
+      "light_predicted": "not_visible",
+      "detect_expected": [
+        "vehicle"
+      ],
+      "detect_found": [
+        "vehicle"
+      ]
+    },
+    {
+      "image": "../samples/eval/holdout/fog_desert_oncoming.jpg",
+      "ok": true,
+      "latency_s": 2.9467847000050824,
+      "error": null,
+      "risk_expected": "medium",
+      "risk_predicted": "medium",
+      "light_expected": null,
+      "light_predicted": "not_visible",
+      "detect_expected": [
+        "vehicle"
+      ],
+      "detect_found": [
+        "vehicle"
+      ]
+    },
+    {
+      "image": "../samples/eval/holdout/highway_windshield.jpg",
+      "ok": true,
+      "latency_s": 2.626241200006916,
+      "error": null,
+      "risk_expected": "low",
+      "risk_predicted": "medium",
+      "light_expected": null,
+      "light_predicted": "not_visible",
+      "detect_expected": [
+        "vehicle"
+      ],
+      "detect_found": [
+        "vehicle"
+      ]
+    }
+  ]
+}

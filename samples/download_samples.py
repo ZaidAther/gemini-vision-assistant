@@ -42,12 +42,31 @@ EVAL_SAMPLES = {
 }
 
 
+# Held-out set (eval/labels_holdout.json), saved to samples/eval/holdout/.
+# Labelled before the first run and scored once; the prompt was not changed afterwards.
+HOLDOUT_SAMPLES = {
+    "tunnel_truck.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Driving_through_the_tunnel_%2834439364396%29.jpg/1280px-Driving_through_the_tunnel_%2834439364396%29.jpg",
+    "dense_fog_rural.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Road_in_autumn_fog%2C_Germany_%28Marburg%29_2016-10-27.jpg/1280px-Road_in_autumn_fog%2C_Germany_%28Marburg%29_2016-10-27.jpg",
+    "motorway_jam_truck.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Traffic_congestion_on_R46_near_Olomouc.jpg/1280px-Traffic_congestion_on_R46_near_Olomouc.jpg",
+    "rain_windshield_traffic.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Cars_through_rainy_windshield_%28Unsplash%29.jpg/1280px-Cars_through_rainy_windshield_%28Unsplash%29.jpg",
+    "clear_interstate.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Georgia_I75nb_MM86.2_dashcam.jpg/1280px-Georgia_I75nb_MM86.2_dashcam.jpg",
+    "dusk_highway.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Evening_car_trip_%28Unsplash%29.jpg/1280px-Evening_car_trip_%28Unsplash%29.jpg",
+    "light_fog_bridge.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/NB_FL_SR_19%3B_Fog_over_Juniper_Creek_Bridge.jpg/1280px-NB_FL_SR_19%3B_Fog_over_Juniper_Creek_Bridge.jpg",
+    "mall_intersection.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/SB_Norman_Dr_Home_Depot_Valdosta_Mall_entrance_Intersection%2C_Valdosta_dashcam.jpg/1280px-SB_Norman_Dr_Home_Depot_Valdosta_Mall_entrance_Intersection%2C_Valdosta_dashcam.jpg",
+    "roundabout_sunny.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Safe_Driving_in_Italy_%285538596%29.jpg/1280px-Safe_Driving_in_Italy_%285538596%29.jpg",
+    "arterial_queue.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Traffic_congestion_-_US_11E_-_Morristown%2C_TN.jpg/1280px-Traffic_congestion_-_US_11E_-_Morristown%2C_TN.jpg",
+    "fog_desert_oncoming.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Car_on_Keys_View_Road_driving_through_fog_%2824079400489%29.jpg/1280px-Car_on_Keys_View_Road_driving_through_fog_%2824079400489%29.jpg",
+    "highway_windshield.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Pacific_Highway_traffic_Springwood_L1020775.jpg/1280px-Pacific_Highway_traffic_Springwood_L1020775.jpg",
+}
+
+
 def main() -> None:
     import time
 
     here = Path(__file__).parent
-    (here / "eval").mkdir(exist_ok=True)
+    (here / "eval" / "holdout").mkdir(parents=True, exist_ok=True)
     jobs = [(here / n, u) for n, u in SAMPLES.items()] + [(here / "eval" / n, u) for n, u in EVAL_SAMPLES.items()]
+    jobs += [(here / "eval" / "holdout" / n, u) for n, u in HOLDOUT_SAMPLES.items()]
     for target, url in jobs:
         name = target.relative_to(here)
         if target.exists():
