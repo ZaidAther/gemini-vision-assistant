@@ -97,12 +97,16 @@ class EvalReport:
         return {"metrics": self.metrics, "samples": [asdict(s) for s in self.samples]}
 
 
-def evaluate(assistant: VisionAssistant, labels_path: str | Path) -> EvalReport:
+def evaluate(assistant: VisionAssistant, labels_path: str | Path, delay: float = 0.0) -> EvalReport:
+    """Run the driving-scene workflow on every labelled image. `delay` (seconds) spaces out
+    requests to stay under free-tier rate limits."""
     labels_path = Path(labels_path)
     labels = json.loads(labels_path.read_text(encoding="utf-8"))
     results: list[SampleResult] = []
 
-    for item in labels:
+    for i, item in enumerate(labels):
+        if i and delay:
+            time.sleep(delay)
         image_path = (labels_path.parent / item["image"]).resolve()
         start = time.perf_counter()
         try:

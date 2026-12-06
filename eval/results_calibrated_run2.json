@@ -1,0 +1,313 @@
+{
+  "metrics": {
+    "samples": 18,
+    "valid_output_rate": 1.0,
+    "risk_accuracy": 0.7222222222222222,
+    "risk_within_one": 1.0,
+    "traffic_light_accuracy": 1.0,
+    "object_recall": 0.9259259259259259,
+    "mean_latency_s": 2.9261486000015995
+  },
+  "samples": [
+    {
+      "image": "../samples/dashcam.jpg",
+      "ok": true,
+      "latency_s": 2.237390399997821,
+      "error": null,
+      "risk_expected": "low",
+      "risk_predicted": "low",
+      "light_expected": null,
+      "light_predicted": "not_visible",
+      "detect_expected": [
+        "vehicle",
+        "signal ahead"
+      ],
+      "detect_found": [
+        "vehicle",
+        "signal ahead"
+      ]
+    },
+    {
+      "image": "../samples/hazard.jpg",
+      "ok": true,
+      "latency_s": 4.913049599999795,
+      "error": null,
+      "risk_expected": "medium",
+      "risk_predicted": "low",
+      "light_expected": "green",
+      "light_predicted": "green",
+      "detect_expected": [
+        "traffic_light",
+        "debris"
+      ],
+      "detect_found": [
+        "debris"
+      ]
+    },
+    {
+      "image": "../samples/street.jpg",
+      "ok": true,
+      "latency_s": 1.680469400002039,
+      "error": null,
+      "risk_expected": "low",
+      "risk_predicted": "low",
+      "light_expected": null,
+      "light_predicted": "not_visible",
+      "detect_expected": [
+        "stop",
+        "no right turn"
+      ],
+      "detect_found": [
+        "stop",
+        "no right turn"
+      ]
+    },
+    {
+      "image": "../samples/eval/rain_highway.jpg",
+      "ok": true,
+      "latency_s": 2.4054378000000725,
+      "error": null,
+      "risk_expected": "medium",
+      "risk_predicted": "low",
+      "light_expected": null,
+      "light_predicted": "not_visible",
+      "detect_expected": [
+        "truck",
+        "vehicle"
+      ],
+      "detect_found": [
+        "truck",
+        "vehicle"
+      ]
+    },
+    {
+      "image": "../samples/eval/snow_crash_police.jpg",
+      "ok": true,
+      "latency_s": 2.5332192000059877,
+      "error": null,
+      "risk_expected": "high",
+      "risk_predicted": "high",
+      "light_expected": null,
+      "light_predicted": "not_visible",
+      "detect_expected": [
+        "police",
+        "vehicle"
+      ],
+      "detect_found": [
+        "police",
+        "vehicle"
+      ]
+    },
+    {
+      "image": "../samples/eval/icy_slush_road.jpg",
+      "ok": true,
+      "latency_s": 2.564843900006963,
+      "error": null,
+      "risk_expected": "medium",
+      "risk_predicted": "medium",
+      "light_expected": null,
+      "light_predicted": "not_visible",
+      "detect_expected": [],
+      "detect_found": []
+    },
+    {
+      "image": "../samples/eval/whiteout_snow.jpg",
+      "ok": true,
+      "latency_s": 2.5614835000014864,
+      "error": null,
+      "risk_expected": "high",
+      "risk_predicted": "high",
+      "light_expected": null,
+      "light_predicted": "not_visible",
+      "detect_expected": [
+        "vehicle"
+      ],
+      "detect_found": [
+        "vehicle"
+      ]
+    },
+    {
+      "image": "../samples/eval/cyclist_bike_lane.jpg",
+      "ok": true,
+      "latency_s": 3.9768252999929246,
+      "error": null,
+      "risk_expected": "medium",
+      "risk_predicted": "medium",
+      "light_expected": null,
+      "light_predicted": "red",
+      "detect_expected": [
+        "cyclist",
+        "cone"
+      ],
+      "detect_found": [
+        "cyclist",
+        "cone"
+      ]
+    },
+    {
+      "image": "../samples/eval/night_snow_bus_lane.jpg",
+      "ok": true,
+      "latency_s": 4.396327700000256,
+      "error": null,
+      "risk_expected": "medium",
+      "risk_predicted": "medium",
+      "light_expected": null,
+      "light_predicted": "not_visible",
+      "detect_expected": [
+        "vehicle"
+      ],
+      "detect_found": [
+        "vehicle"
+      ]
+    },
+    {
+      "image": "../samples/eval/scooter_crossing_red.jpg",
+      "ok": true,
+      "latency_s": 3.984234200004721,
+      "error": null,
+      "risk_expected": "high",
+      "risk_predicted": "medium",
+      "light_expected": "red",
+      "light_predicted": "red",
+      "detect_expected": [
+        "vehicle"
+      ],
+      "detect_found": [
+        "vehicle"
+      ]
+    },
+    {
+      "image": "../samples/eval/urban_intersection.jpg",
+      "ok": true,
+      "latency_s": 2.860452399996575,
+      "error": null,
+      "risk_expected": "low",
+      "risk_predicted": "low",
+      "light_expected": null,
+      "light_predicted": "green",
+      "detect_expected": [
+        "vehicle",
+        "traffic_light"
+      ],
+      "detect_found": [
+        "vehicle"
+      ]
+    },
+    {
+      "image": "../samples/eval/traffic_jam.jpg",
+      "ok": true,
+      "latency_s": 2.2454641000076663,
+      "error": null,
+      "risk_expected": "medium",
+      "risk_predicted": "medium",
+      "light_expected": null,
+      "light_predicted": "not_visible",
+      "detect_expected": [
+        "bus",
+        "vehicle"
+      ],
+      "detect_found": [
+        "bus",
+        "vehicle"
+      ]
+    },
+    {
+      "image": "../samples/eval/flooded_street.jpg",
+      "ok": true,
+      "latency_s": 3.9875848999945447,
+      "error": null,
+      "risk_expected": "high",
+      "risk_predicted": "high",
+      "light_expected": null,
+      "light_predicted": "not_visible",
+      "detect_expected": [
+        "vehicle"
+      ],
+      "detect_found": [
+        "vehicle"
+      ]
+    },
+    {
+      "image": "../samples/eval/school_zone.jpg",
+      "ok": true,
+      "latency_s": 1.8322258999978658,
+      "error": null,
+      "risk_expected": "medium",
+      "risk_predicted": "medium",
+      "light_expected": null,
+      "light_predicted": "not_visible",
+      "detect_expected": [
+        "speed limit",
+        "school"
+      ],
+      "detect_found": [
+        "speed limit",
+        "school"
+      ]
+    },
+    {
+      "image": "../samples/eval/rural_junction.jpg",
+      "ok": true,
+      "latency_s": 1.8357430000032764,
+      "error": null,
+      "risk_expected": "low",
+      "risk_predicted": "medium",
+      "light_expected": null,
+      "light_predicted": "not_visible",
+      "detect_expected": [
+        "376"
+      ],
+      "detect_found": [
+        "376"
+      ]
+    },
+    {
+      "image": "../samples/eval/flashing_beacon.jpg",
+      "ok": true,
+      "latency_s": 1.7334647000097902,
+      "error": null,
+      "risk_expected": "medium",
+      "risk_predicted": "medium",
+      "light_expected": "yellow",
+      "light_predicted": "yellow",
+      "detect_expected": [],
+      "detect_found": []
+    },
+    {
+      "image": "../samples/eval/construction_intersection.jpg",
+      "ok": true,
+      "latency_s": 4.0204835000040475,
+      "error": null,
+      "risk_expected": "medium",
+      "risk_predicted": "medium",
+      "light_expected": null,
+      "light_predicted": "green",
+      "detect_expected": [
+        "vehicle",
+        "obstacle"
+      ],
+      "detect_found": [
+        "vehicle",
+        "obstacle"
+      ]
+    },
+    {
+      "image": "../samples/eval/work_zone_bridge.jpg",
+      "ok": true,
+      "latency_s": 2.9019753000029596,
+      "error": null,
+      "risk_expected": "medium",
+      "risk_predicted": "high",
+      "light_expected": null,
+      "light_predicted": "green",
+      "detect_expected": [
+        "vehicle",
+        "obstacle"
+      ],
+      "detect_found": [
+        "vehicle",
+        "obstacle"
+      ]
+    }
+  ]
+}

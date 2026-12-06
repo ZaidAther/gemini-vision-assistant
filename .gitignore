@@ -14,3 +14,4 @@ samples/*.png
 samples/*.webp
 !samples/README.md
 eval/results.json
+samples/eval/*.jpg

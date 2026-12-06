@@ -45,6 +45,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp = sub.add_parser("eval", help="Evaluate driving-scene perception on a labelled image set")
     sp.add_argument("labels", help="Path to a labels JSON file (see eval/labels.example.json).")
     sp.add_argument("-o", "--output", default="eval/results.json", help="Where to save detailed results.")
+    sp.add_argument("--delay", type=float, default=4.0, help="Seconds between requests (free-tier rate limits).")
 
     for name, help_text in [("ask", "Free-form visual question"), ("reason", "Step-by-step grounded answer")]:
         sp = sub.add_parser(name, help=help_text)
@@ -78,7 +79,7 @@ def main(argv: list[str] | None = None) -> int:
             print(detections.model_dump_json(indent=2))
             print(f"Annotated image saved to {args.output}", file=sys.stderr)
         elif args.command == "eval":
-            report = evaluate(assistant, args.labels)
+            report = evaluate(assistant, args.labels, delay=args.delay)
             Path(args.output).parent.mkdir(parents=True, exist_ok=True)
             Path(args.output).write_text(json.dumps(report.to_dict(), indent=2), encoding="utf-8")
             print(report.to_markdown())

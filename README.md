@@ -193,19 +193,30 @@ More real outputs are in [`docs/examples/`](docs/examples/): the in-cabin analys
 
 ## 📊 Evaluation
 
-`python cli.py eval eval/labels.json` runs the driving-scene workflow on hand-labelled images and reports these metrics:
+`python cli.py eval eval/labels.json` runs the driving-scene workflow on **18 hand-labelled photos**: clear days, rain, snow and whiteout, night, flooding, crash scenes, work zones, a school zone, cyclists, dense scooter traffic and storm debris. It scores the output against the labels. To download the photos, run `python samples/download_samples.py`.
 
-| Metric | Baseline prompt | + hazard checklist |
-|---|---|---|
-| Valid structured output | 100% | 100% |
-| Risk-level accuracy | 67% | **100%** |
-| Traffic-light accuracy | 100% | 100% |
-| Object recall (must-detect items) | 83% | **100%** |
-| Mean latency | 2.3 s | 2.5 s |
+I improved the perception prompt in two measured steps:
 
-**What happened:** with the baseline prompt, the model rated the post-hurricane frame as *low* risk and missed both the debris pile and the leaning pole. Adding an explicit hazard checklist to the perception prompt (debris, damaged infrastructure, road works and so on) fixed that without changing the other results. Raw results are in [`eval/results_baseline.json`](eval/results_baseline.json) and [`eval/results_improved.json`](eval/results_improved.json).
+| Metric | v1: baseline prompt | v2: + hazard checklist | v3: + calibrated severity scale |
+|---|---|---|---|
+| Valid structured output | 100% | 100% | 100% |
+| Risk-level accuracy (exact) | 61% | 61% | **72%** (both runs) |
+| Risk within one level | 100% | 100% | 100% |
+| Traffic-light accuracy | 100% | 100% | 100% |
+| Object recall (must-detect items) | 89% | 96% | **93–96%** |
+| Mean latency | 3.1 s | 3.5 s | 2.9–6.4 s |
 
-> Three images is a tiny test set. It shows the method, not statistical significance. Add more labelled images to `eval/labels.json` to grow it.
+**What I learned:**
+- **v1** often *underrated* risk. It called a rainy highway, a night-time snowy road, a construction zone and a post-hurricane street with debris "low".
+- **v2** added an explicit hazard checklist (debris, damaged infrastructure, road works, flooding and so on). Recall went up, but its blunt rule ("any of these means at least *medium*") made the model **anchor on medium**. It downgraded a whiteout and a flooded street, and over-escalated calm scenes.
+- **v3** replaced that rule with a **defined severity scale** (what makes a scene low, medium, high or critical). Exact accuracy rose to 72%, and it was the same in two independent runs. Every prediction is within one level of the label.
+
+**Honest caveats:**
+- Risk labels are partly subjective. That's why "within one level" is reported too.
+- The prompt was tuned on this same set, with no held-out split, so expect somewhat lower accuracy on new images.
+- The remaining errors are mostly borderline low-vs-medium calls.
+
+Raw results: [`results_baseline.json`](eval/results_baseline.json), [`results_checklist.json`](eval/results_checklist.json), [`results_calibrated.json`](eval/results_calibrated.json), [`results_calibrated_run2.json`](eval/results_calibrated_run2.json).
 
 ## 🦙 Optional: run locally with Llama 3.2 Vision (no API key)
 
@@ -284,7 +295,8 @@ docker run -p 8501:8501 --env-file .env vision-assistant
 - [x] Bounding boxes using Gemini's object-detection output, drawn on the image
 - [x] Voice output for the in-cabin assistant message (browser text-to-speech)
 - [x] Evaluation tool with a labelled image set
-- [ ] Larger evaluation set (for example, frames from public driving datasets)
+- [x] 18-image evaluation set covering weather, night, flooding and work zones
+- [ ] Held-out test split and a larger set (for example, frames from public driving datasets)
 
 ## 📄 License
 

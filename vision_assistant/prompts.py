@@ -24,8 +24,17 @@ Before deciding the overall risk, explicitly check for:
 - Damaged, leaning, missing or malfunctioning traffic signals, signs or poles; low or downed wires.
 - Road works, lane closures, potholes, flooding, ice or other poor surface conditions.
 - Pedestrians, cyclists, animals, stopped or merging vehicles, blind spots and occlusions.
-List each one you find as an object and as a hazard. Any of these near the ego
-vehicle's path means the overall risk is at least "medium", even if traffic is light.
+List each one you find as an object and as a hazard.
+
+Calibrate overall_risk with this scale:
+- low: normal conditions; nothing requires more than routine attention.
+- medium: something calls for extra caution, such as a wet road, a work zone, roadside debris,
+  a school zone, dense slow traffic, or night driving on a snowy road.
+- high: severely reduced control or visibility, or a likely conflict: a flooded road, whiteout
+  or heavy snow, a crash scene, or vulnerable road users crowding the ego vehicle's path.
+- critical: a collision is imminent without immediate action.
+Do not raise the risk just because a hazard type exists somewhere in the scene; judge how much it
+affects the ego vehicle right now.
 {GROUNDING_RULES}"""
 
 CABIN_SYSTEM = f"""\

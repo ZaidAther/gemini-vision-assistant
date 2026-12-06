@@ -2,17 +2,135 @@
   {
     "image": "../samples/dashcam.jpg",
     "overall_risk": "low",
-    "must_detect": ["vehicle", "signal ahead"]
+    "must_detect": [
+      "vehicle",
+      "signal ahead"
+    ]
   },
   {
     "image": "../samples/hazard.jpg",
     "overall_risk": "medium",
     "traffic_light_state": "green",
-    "must_detect": ["traffic_light", "debris"]
+    "must_detect": [
+      "traffic_light",
+      "debris"
+    ]
   },
   {
     "image": "../samples/street.jpg",
     "overall_risk": "low",
-    "must_detect": ["stop", "no right turn"]
+    "must_detect": [
+      "stop",
+      "no right turn"
+    ]
+  },
+  {
+    "image": "../samples/eval/rain_highway.jpg",
+    "overall_risk": "medium",
+    "must_detect": [
+      "truck",
+      "vehicle"
+    ]
+  },
+  {
+    "image": "../samples/eval/snow_crash_police.jpg",
+    "overall_risk": "high",
+    "must_detect": [
+      "police",
+      "vehicle"
+    ]
+  },
+  {
+    "image": "../samples/eval/icy_slush_road.jpg",
+    "overall_risk": "medium"
+  },
+  {
+    "image": "../samples/eval/whiteout_snow.jpg",
+    "overall_risk": "high",
+    "must_detect": [
+      "vehicle"
+    ]
+  },
+  {
+    "image": "../samples/eval/cyclist_bike_lane.jpg",
+    "overall_risk": "medium",
+    "must_detect": [
+      "cyclist",
+      "cone"
+    ]
+  },
+  {
+    "image": "../samples/eval/night_snow_bus_lane.jpg",
+    "overall_risk": "medium",
+    "must_detect": [
+      "vehicle"
+    ]
+  },
+  {
+    "image": "../samples/eval/scooter_crossing_red.jpg",
+    "overall_risk": "high",
+    "traffic_light_state": "red",
+    "must_detect": [
+      "vehicle"
+    ]
+  },
+  {
+    "image": "../samples/eval/urban_intersection.jpg",
+    "overall_risk": "low",
+    "must_detect": [
+      "vehicle",
+      "traffic_light"
+    ]
+  },
+  {
+    "image": "../samples/eval/traffic_jam.jpg",
+    "overall_risk": "medium",
+    "must_detect": [
+      "bus",
+      "vehicle"
+    ]
+  },
+  {
+    "image": "../samples/eval/flooded_street.jpg",
+    "overall_risk": "high",
+    "must_detect": [
+      "vehicle"
+    ]
+  },
+  {
+    "image": "../samples/eval/school_zone.jpg",
+    "overall_risk": "medium",
+    "must_detect": [
+      "speed limit",
+      "school"
+    ]
+  },
+  {
+    "image": "../samples/eval/rural_junction.jpg",
+    "overall_risk": "low",
+    "must_detect": [
+      "376"
+    ]
+  },
+  {
+    "image": "../samples/eval/flashing_beacon.jpg",
+    "overall_risk": "medium",
+    "traffic_light_state": "yellow"
+  },
+  {
+    "image": "../samples/eval/construction_intersection.jpg",
+    "overall_risk": "medium",
+    "must_detect": [
+      "vehicle",
+      "obstacle"
+    ]
+  },
+  {
+    "image": "../samples/eval/work_zone_bridge.jpg",
+    "overall_risk": "medium",
+    "must_detect": [
+      "vehicle",
+      "obstacle"
+    ]
   }
 ]
