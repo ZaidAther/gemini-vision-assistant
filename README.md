@@ -67,7 +67,7 @@ Go to <https://aistudio.google.com/apikey> and create a key. The free tier is en
 
 ### 2. Install
 ```bash
-git clone https://github.com/<your-username>/gemini-vision-assistant.git
+git clone https://github.com/ZaidAther/gemini-vision-assistant.git
 cd gemini-vision-assistant
 python -m venv .venv
 # Windows: .venv\Scripts\activate     macOS/Linux: source .venv/bin/activate
