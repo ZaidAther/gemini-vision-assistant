@@ -1,0 +1,13 @@
+{
+  "observations": [
+    "There is a red octagonal STOP sign.",
+    "Directly below the STOP sign, there is a regulatory sign showing a red circle with a slash over a right-turn arrow pointing right (No Right Turn sign)."
+  ],
+  "reasoning_steps": [
+    "The sign below the stop sign explicitly prohibits right turns.",
+    "Therefore, you cannot legally turn right here."
+  ],
+  "answer": "You cannot turn right here because there is a 'No Right Turn' sign posted directly below the STOP sign.",
+  "confidence": 1.0,
+  "uncertainties": []
+}

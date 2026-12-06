@@ -1,0 +1,18 @@
+[
+  {
+    "image": "../samples/dashcam.jpg",
+    "overall_risk": "low",
+    "must_detect": ["vehicle", "signal ahead"]
+  },
+  {
+    "image": "../samples/hazard.jpg",
+    "overall_risk": "medium",
+    "traffic_light_state": "green",
+    "must_detect": ["traffic_light", "debris"]
+  },
+  {
+    "image": "../samples/street.jpg",
+    "overall_risk": "low",
+    "must_detect": ["stop", "no right turn"]
+  }
+]

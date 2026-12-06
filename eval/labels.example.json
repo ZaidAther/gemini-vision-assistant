@@ -1,0 +1,14 @@
+[
+  {
+    "image": "../samples/dashcam.jpg",
+    "overall_risk": "high",
+    "traffic_light_state": "not_visible",
+    "must_detect": ["pedestrian", "stop"]
+  },
+  {
+    "image": "../samples/night.jpg",
+    "overall_risk": "medium",
+    "traffic_light_state": "red",
+    "must_detect": ["vehicle", "traffic light"]
+  }
+]

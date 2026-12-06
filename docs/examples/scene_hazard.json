@@ -1,0 +1,65 @@
+{
+  "scene_summary": "The ego vehicle is approaching an intersection on a sunny day with clear skies. There is a green traffic light overhead and piles of debris or brush on the right roadside near a leaning pole.",
+  "environment": {
+    "weather": "clear",
+    "lighting": "daylight",
+    "road_type": "urban street",
+    "road_condition": "dry"
+  },
+  "objects": [
+    {
+      "label": "traffic light",
+      "category": "traffic_light",
+      "position": "ahead, overhead",
+      "distance": "medium",
+      "relevance": "high"
+    },
+    {
+      "label": "street sign Gornto Rd",
+      "category": "traffic_sign",
+      "position": "ahead, overhead",
+      "distance": "medium",
+      "relevance": "medium"
+    },
+    {
+      "label": "debris pile",
+      "category": "obstacle",
+      "position": "right roadside",
+      "distance": "medium",
+      "relevance": "medium"
+    },
+    {
+      "label": "leaning utility pole",
+      "category": "obstacle",
+      "position": "right roadside",
+      "distance": "medium",
+      "relevance": "medium"
+    },
+    {
+      "label": "distant vehicle",
+      "category": "vehicle",
+      "position": "ego lane, ahead",
+      "distance": "far",
+      "relevance": "low"
+    }
+  ],
+  "traffic_signs": [
+    "Gornto Rd"
+  ],
+  "traffic_light_state": "green",
+  "hazards": [
+    {
+      "description": "Debris pile on the right roadside",
+      "severity": "medium",
+      "reasoning": "Large pile of branches or yard waste is accumulated on the right shoulder and may spill into the roadway or obscure visibility."
+    },
+    {
+      "description": "Leaning utility pole",
+      "severity": "medium",
+      "reasoning": "A pole near the debris on the right side appears misaligned or leaning, presenting potential structural hazard."
+    }
+  ],
+  "overall_risk": "medium",
+  "recommended_action": "Proceed with caution through the green light while monitoring the debris and leaning pole on the right side.",
+  "confidence": 0.95
+}

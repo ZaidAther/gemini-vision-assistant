@@ -1,0 +1,19 @@
+{
+  "summary": "An instrument cluster showing an open door warning indicator on the center display.",
+  "occupant_count": 0,
+  "driver_state": "not_visible",
+  "driver_observations": [],
+  "dashboard_indicators": [
+    {
+      "name": "Door open warning",
+      "color": "red",
+      "meaning": "One of the vehicle doors is currently open or not fully latched.",
+      "urgency": "stop_safely_now",
+      "suggested_action": "Please check and securely close all doors before driving."
+    }
+  ],
+  "safety_concerns": [
+    "Vehicle door is open."
+  ],
+  "assistant_message": "A door is open. Please check that all doors are securely closed before moving."
+}

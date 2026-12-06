@@ -1,0 +1,66 @@
+{
+  "metrics": {
+    "samples": 3,
+    "valid_output_rate": 1.0,
+    "risk_accuracy": 0.6666666666666666,
+    "risk_within_one": 1.0,
+    "traffic_light_accuracy": 1.0,
+    "object_recall": 0.8333333333333334,
+    "mean_latency_s": 2.270944433340143
+  },
+  "samples": [
+    {
+      "image": "../samples/dashcam.jpg",
+      "ok": true,
+      "latency_s": 2.2589616000041133,
+      "error": null,
+      "risk_expected": "low",
+      "risk_predicted": "low",
+      "light_expected": null,
+      "light_predicted": "not_visible",
+      "detect_expected": [
+        "vehicle",
+        "signal ahead"
+      ],
+      "detect_found": [
+        "vehicle",
+        "signal ahead"
+      ]
+    },
+    {
+      "image": "../samples/hazard.jpg",
+      "ok": true,
+      "latency_s": 2.356811600009678,
+      "error": null,
+      "risk_expected": "medium",
+      "risk_predicted": "low",
+      "light_expected": "green",
+      "light_predicted": "green",
+      "detect_expected": [
+        "traffic_light",
+        "debris"
+      ],
+      "detect_found": [
+        "debris"
+      ]
+    },
+    {
+      "image": "../samples/street.jpg",
+      "ok": true,
+      "latency_s": 2.197060100006638,
+      "error": null,
+      "risk_expected": "low",
+      "risk_predicted": "low",
+      "light_expected": null,
+      "light_predicted": "not_visible",
+      "detect_expected": [
+        "stop",
+        "no right turn"
+      ],
+      "detect_found": [
+        "stop",
+        "no right turn"
+      ]
+    }
+  ]
+}
