@@ -5,46 +5,40 @@ Run with:  streamlit run app.py
 
 from __future__ import annotations
 
-import json
+import io
 import time
+from pathlib import Path
 
 import streamlit as st
-import streamlit.components.v1 as components
+from PIL import Image
 
-from vision_assistant import PROVIDERS, ProviderError, Settings, VisionAssistant, create_provider
-from vision_assistant.schemas import (
-    CabinAnalysis,
-    DrivingSceneAnalysis,
-    ImageDescription,
-    ObjectDetections,
-    ReasoningAnswer,
+import ui
+from vision_assistant import PROVIDERS, ProviderError, Settings, VisionAssistant, create_provider, load_image
+
+st.set_page_config(
+    page_title="VisionAI · Perception Console", page_icon="🛰️", layout="wide", initial_sidebar_state="expanded"
 )
-
-st.set_page_config(page_title="Vision Assistant", page_icon="🚗", layout="wide")
-
-SEVERITY_BADGE = {"low": "🟢 low", "medium": "🟡 medium", "high": "🟠 high", "critical": "🔴 critical"}
-URGENCY_BADGE = {"info": "ℹ️ info", "service_soon": "🟡 service soon", "stop_safely_now": "🔴 stop safely now"}
-
+ui.inject_theme()
 settings = Settings.from_env()
+SAMPLE_DIR = Path(__file__).parent / "samples"
 
 
 # --------------------------------------------------------------------------- #
 # Sidebar
 # --------------------------------------------------------------------------- #
 with st.sidebar:
-    st.header("⚙️ Settings")
+    ui.sidebar_brand()
     provider_name = st.selectbox(
-        "Provider", PROVIDERS, format_func=lambda p: {"gemini": "Gemini (cloud)", "ollama": "Ollama (local Llama)"}[p]
+        "Provider", PROVIDERS, format_func=lambda p: {"gemini": "Gemini · cloud", "ollama": "Ollama · local Llama"}[p]
     )
     default_model = settings.gemini_model if provider_name == "gemini" else settings.ollama_model
     model = st.text_input("Model", value=default_model)
     temperature = st.slider("Temperature", 0.0, 1.0, settings.temperature, 0.05)
-    if provider_name == "gemini" and not settings.gemini_api_key:
-        st.warning("Set `GEMINI_API_KEY` in `.env`. Get a free key at https://aistudio.google.com/apikey")
-    st.divider()
-    st.caption(
-        "⚠️ Research / portfolio demo. Not a certified safety system. Never rely on it for real driving decisions."
-    )
+    ready = provider_name == "ollama" or bool(settings.gemini_api_key)
+    ui.status_card(provider_name, model, ready)
+    if not ready:
+        st.caption("Add `GEMINI_API_KEY` to `.env`. Free key: https://aistudio.google.com/apikey")
+    st.caption("⚠️ Portfolio demo, not a certified safety system. Never rely on it for real driving decisions.")
 
 
 @st.cache_resource(show_spinner=False)
@@ -59,7 +53,7 @@ def run(fn, *args):
     try:
         assistant = get_assistant(provider_name, model, temperature)
         start = time.perf_counter()
-        with st.spinner(f"Asking {provider_name}:{model} ..."):
+        with st.spinner(f"Running perception on {model} …"):
             result = fn(assistant, *args)
         return result, time.perf_counter() - start
     except ProviderError as exc:
@@ -69,193 +63,163 @@ def run(fn, *args):
     return None, 0.0
 
 
-def json_download(result, name: str) -> None:
-    st.download_button("⬇️ Download JSON", result.model_dump_json(indent=2), f"{name}.json", "application/json")
+def meta(secs: float, result, name: str) -> None:
+    c1, c2 = st.columns([3, 1])
+    c1.caption(f"⏱ {secs:.1f}s · {provider_name} › {model}")
+    c2.download_button("⬇ JSON", result.model_dump_json(indent=2), f"{name}.json", "application/json",
+                       width="stretch", key=f"dl-{name}")
 
 
 # --------------------------------------------------------------------------- #
-# Image input
+# Hero + input
 # --------------------------------------------------------------------------- #
-st.title("🚗 Multimodal Vision Assistant")
-st.write(
-    "Upload an image to get descriptions, ask visual questions, or run structured "
-    "**vehicle-perception** and **in-cabin** analysis with Gemini Vision."
-)
+ui.hero(model)
+st.write("")
 
-col_in, col_out = st.columns([1, 2], gap="large")
+col_in, col_out = st.columns([5, 7], gap="large")
 
 with col_in:
-    source = st.radio("Image source", ["Upload", "Camera"], horizontal=True)
+    ui.section("01", "Input feed", "Upload a frame or capture one with your camera")
+    source = st.segmented_control(
+        "Image source", ["📁 Upload", "📷 Camera"], default="📁 Upload", label_visibility="collapsed"
+    )
     file = (
-        st.file_uploader("Image", type=["jpg", "jpeg", "png", "webp"])
-        if source == "Upload"
-        else st.camera_input("Take a photo")
+        st.camera_input("Take a photo", label_visibility="collapsed")
+        if source == "📷 Camera"
+        else st.file_uploader("Image", type=["jpg", "jpeg", "png", "webp"], label_visibility="collapsed")
     )
-    if file is None:
-        st.info("Add an image to begin. Try a dashcam frame, a street photo or a car dashboard.")
-        st.stop()
 
-    image_bytes = file.getvalue()
-    st.image(image_bytes, use_container_width=True)
+SAMPLES = {
+    "🌪️ Hazard": "hazard.jpg",
+    "🛣️ Dashcam": "dashcam.jpg",
+    "🛑 Stop sign": "street.jpg",
+    "💡 Dashboard": "dashboard.jpg",
+}
+available = {k: v for k, v in SAMPLES.items() if (SAMPLE_DIR / v).exists()}
 
-# Reset the chat whenever a new image arrives.
-image_key = hash(image_bytes)
-if st.session_state.get("image_key") != image_key:
-    st.session_state.image_key = image_key
+image_bytes: bytes | None = file.getvalue() if file is not None else None
+if image_bytes is None and available:
+    with col_in:
+        pick = st.pills("Or try a sample", list(available), key="sample")
+    if pick:
+        image_bytes = (SAMPLE_DIR / available[pick]).read_bytes()
+
+if image_bytes is None:
+    with col_in:
+        ui.hud_empty()
+    with col_out:
+        ui.section("02", "Capabilities", "Six perception workflows, one image")
+        ui.features()
+    ui.footer()
+    st.stop()
+
+preview = load_image(image_bytes, max_side=1280)
+width, height = Image.open(io.BytesIO(preview.data)).size
+
+# New image → clear previous results and chat.
+if st.session_state.get("image_key") != preview.digest:
+    st.session_state.image_key = preview.digest
     st.session_state.chat_history = []
+    st.session_state.results = {}
+results: dict = st.session_state.results
+
+with col_in:
+    detect_result = results.get("detect")
+    if detect_result:
+        ui.hud_image(detect_result[2], "image/png", "CAM_FRONT · DETECTIONS", "● AI", f"{width}×{height}")
+    else:
+        ui.hud_image(
+            preview.data, preview.mime_type, "CAM_FRONT · LIVE", "● REC", f"{width}×{height} · #{preview.digest[:8]}"
+        )
 
 
 # --------------------------------------------------------------------------- #
-# Renderers
-# --------------------------------------------------------------------------- #
-def render_description(r: ImageDescription) -> None:
-    st.subheader(r.caption)
-    st.write(r.detailed_description)
-    c1, c2 = st.columns(2)
-    c1.markdown("**Key objects**\n\n" + "\n".join(f"- {o}" for o in r.key_objects))
-    c2.markdown("**Text in image**\n\n" + ("\n".join(f"- `{t}`" for t in r.text_in_image) or "_none_"))
-    st.markdown(" ".join(f"`#{t}`" for t in r.tags))
-
-
-def render_driving(r: DrivingSceneAnalysis) -> None:
-    m1, m2, m3 = st.columns(3)
-    m1.metric("Overall risk", SEVERITY_BADGE[r.overall_risk])
-    m2.metric("Traffic light", r.traffic_light_state.replace("_", " "))
-    m3.metric("Confidence", f"{r.confidence:.0%}")
-    st.success(f"**Recommended action:** {r.recommended_action}")
-    st.write(r.scene_summary)
-
-    env = r.environment
-    st.markdown(
-        f"**Environment:** {env.weather} · {env.lighting} · {env.road_type} · road {env.road_condition}"
-    )
-    if r.hazards:
-        st.markdown("#### Hazards")
-        for h in sorted(r.hazards, key=lambda h: ["critical", "high", "medium", "low"].index(h.severity)):
-            st.markdown(f"- {SEVERITY_BADGE[h.severity]} **{h.description}**: {h.reasoning}")
-    if r.objects:
-        st.markdown("#### Detected objects")
-        st.dataframe([o.model_dump() for o in r.objects], use_container_width=True, hide_index=True)
-    if r.traffic_signs:
-        st.markdown("**Traffic signs:** " + "; ".join(r.traffic_signs))
-
-
-def speak_button(text: str) -> None:
-    """Read text aloud with the browser's built-in speech synthesis (free, no API)."""
-    components.html(
-        f"""<button onclick='speechSynthesis.cancel();
-            speechSynthesis.speak(new SpeechSynthesisUtterance({json.dumps(text)}))'
-            style="padding:6px 14px;border-radius:8px;border:1px solid #4F8BF9;background:#4F8BF9;
-                   color:white;cursor:pointer;font-family:sans-serif">🔊 Speak</button>""",
-        height=45,
-    )
-
-
-def render_detections(r: ObjectDetections, annotated_png: bytes) -> None:
-    st.image(annotated_png, use_container_width=True)
-    counts: dict[str, int] = {}
-    for o in r.objects:
-        counts[o.label] = counts.get(o.label, 0) + 1
-    st.markdown(f"**{len(r.objects)} objects:** " + ", ".join(f"{k} ×{v}" for k, v in counts.items()))
-    st.download_button("⬇️ Download annotated image", annotated_png, "detections.png", "image/png")
-
-
-def render_cabin(r: CabinAnalysis) -> None:
-    st.info(f"🔊 **Assistant says:** {r.assistant_message}")
-    speak_button(r.assistant_message)
-    m1, m2 = st.columns(2)
-    m1.metric("Driver state", r.driver_state.replace("_", " "))
-    m2.metric("Occupants", r.occupant_count)
-    st.write(r.summary)
-    if r.driver_observations:
-        st.markdown("**Driver cues:**\n" + "\n".join(f"- {o}" for o in r.driver_observations))
-    if r.dashboard_indicators:
-        st.markdown("#### Dashboard indicators")
-        for d in r.dashboard_indicators:
-            with st.expander(f"{URGENCY_BADGE[d.urgency]} · {d.name} ({d.color})"):
-                st.write(d.meaning)
-                st.markdown(f"**What to do:** {d.suggested_action}")
-    if r.safety_concerns:
-        st.warning("**Safety concerns:**\n" + "\n".join(f"- {c}" for c in r.safety_concerns))
-
-
-def render_reasoning(r: ReasoningAnswer) -> None:
-    st.subheader(r.answer)
-    st.progress(min(max(r.confidence, 0.0), 1.0), text=f"Confidence {r.confidence:.0%}")
-    c1, c2 = st.columns(2)
-    c1.markdown("**Observations**\n" + "\n".join(f"- {o}" for o in r.observations))
-    c2.markdown("**Reasoning**\n" + "\n".join(f"{i}. {s}" for i, s in enumerate(r.reasoning_steps, 1)))
-    if r.uncertainties:
-        st.caption("Uncertain: " + "; ".join(r.uncertainties))
-
-
-# --------------------------------------------------------------------------- #
-# Tabs
+# Workflows
 # --------------------------------------------------------------------------- #
 with col_out:
-    t_desc, t_chat, t_drive, t_detect, t_cabin, t_reason = st.tabs(
-        ["📝 Describe", "💬 Visual Q&A", "🛣️ Driving scene", "🎯 Detect", "🧑‍✈️ In-cabin", "🧠 Reasoning"]
+    ui.section("02", "Analysis", "Pick a workflow and run it on the current frame")
+    t_drive, t_detect, t_cabin, t_reason, t_desc, t_chat = st.tabs(
+        ["🛣️ Driving scene", "🎯 Detect", "🧑‍✈️ In-cabin", "🧠 Reasoning", "📝 Describe", "💬 Visual Q&A"]
     )
 
-    with t_desc:
-        if st.button("Describe image", type="primary"):
-            res, secs = run(lambda a, img: a.describe(img), image_bytes)
-            if res:
-                render_description(res)
-                st.caption(f"{secs:.1f}s")
-                json_download(res, "description")
-
-    with t_chat:
-        for msg in st.session_state.chat_history:
-            with st.chat_message(msg["role"]):
-                st.markdown(msg["content"])
-        if st.button("Clear chat"):
-            st.session_state.chat_history = []
-            st.rerun()
-
     with t_drive:
-        st.caption("Exterior camera / dashcam frame → objects, hazards, risk level, recommended action.")
-        if st.button("Analyse driving scene", type="primary"):
+        if st.button("Run driving-scene perception", type="primary", width="stretch"):
             res, secs = run(lambda a, img: a.analyze_driving_scene(img), image_bytes)
             if res:
-                render_driving(res)
-                st.caption(f"{secs:.1f}s")
-                json_download(res, "driving_scene")
+                results["drive"] = (res, secs)
+        if "drive" in results:
+            res, secs = results["drive"]
+            ui.driving(res)
+            meta(secs, res, "driving_scene")
+        else:
+            st.caption("Dashcam or road photo → objects, hazards, risk gauge and a recommended action.")
 
     with t_detect:
-        st.caption("Bounding boxes for vehicles, pedestrians, signs and lights, drawn on the image.")
-        if st.button("Detect objects", type="primary"):
+        if st.button("Detect objects", type="primary", width="stretch"):
             res, secs = run(lambda a, img: (a.detect_objects(img), a), image_bytes)
             if res:
                 detections, assistant = res
-                render_detections(detections, assistant.annotate(image_bytes, detections))
-                st.caption(f"{secs:.1f}s")
-                json_download(detections, "detections")
+                results["detect"] = (detections, secs, assistant.annotate(image_bytes, detections))
+                st.rerun()  # redraw the HUD with the annotated frame
+        if "detect" in results:
+            res, secs, png = results["detect"]
+            ui.detections(res)
+            st.caption("Boxes are drawn on the input feed on the left.")
+            meta(secs, res, "detections")
+            st.download_button("⬇ Annotated image", png, "detections.png", "image/png", key="dl-png")
+        else:
+            st.caption("Labelled bounding boxes for vehicles, pedestrians, signs and lights.")
 
     with t_cabin:
-        st.caption("Cabin or instrument-cluster photo → driver cues, warning lights, assistant message.")
-        if st.button("Analyse cabin", type="primary"):
+        if st.button("Analyse cabin / dashboard", type="primary", width="stretch"):
             res, secs = run(lambda a, img: a.analyze_cabin(img), image_bytes)
             if res:
-                render_cabin(res)
-                st.caption(f"{secs:.1f}s")
-                json_download(res, "cabin")
+                results["cabin"] = (res, secs)
+        if "cabin" in results:
+            res, secs = results["cabin"]
+            ui.cabin(res)
+            meta(secs, res, "cabin")
+        else:
+            st.caption("Cabin or instrument-cluster photo → driver cues, warning lights and a spoken message.")
 
     with t_reason:
-        st.caption("Ask a question; the model lists observations and reasoning steps before answering.")
         question = st.text_input(
-            "Question", placeholder="Is it safe to turn right here? / Which warning light is most urgent?"
+            "Question", placeholder="Is it safe to turn right here? · Which warning light is most urgent?",
+            label_visibility="collapsed",
         )
-        if st.button("Reason", type="primary", disabled=not question):
+        if st.button("Reason step by step", type="primary", width="stretch", disabled=not question):
             res, secs = run(lambda a, img, q: a.reason(img, q), image_bytes, question)
             if res:
-                render_reasoning(res)
-                st.caption(f"{secs:.1f}s")
-                json_download(res, "reasoning")
+                results["reason"] = (res, secs)
+        if "reason" in results:
+            res, secs = results["reason"]
+            ui.reasoning(res)
+            meta(secs, res, "reasoning")
 
+    with t_desc:
+        if st.button("Describe image", type="primary", width="stretch"):
+            res, secs = run(lambda a, img: a.describe(img), image_bytes)
+            if res:
+                results["desc"] = (res, secs)
+        if "desc" in results:
+            res, secs = results["desc"]
+            ui.description(res)
+            meta(secs, res, "description")
+
+    with t_chat:
+        if not st.session_state.chat_history:
+            st.caption("Ask anything about the image using the chat box at the bottom of the page.")
+        for msg in st.session_state.chat_history:
+            with st.chat_message(msg["role"], avatar="🧑" if msg["role"] == "user" else "🛰️"):
+                st.markdown(msg["content"])
+        if st.session_state.chat_history and st.button("Clear chat"):
+            st.session_state.chat_history = []
+            st.rerun()
+
+ui.footer()
 
 # st.chat_input must live at the top level of the page.
-if prompt := st.chat_input("Ask anything about the image (Visual Q&A tab)"):
+if prompt := st.chat_input("Ask anything about the image…"):
     history = st.session_state.chat_history
     history.append({"role": "user", "content": prompt})
 

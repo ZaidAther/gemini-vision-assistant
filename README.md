@@ -14,8 +14,11 @@ structured reasoning** for two automotive scenarios:
 
 > ⚠️ This is a portfolio and research demo, not a certified safety system. Don't use it to make real driving decisions.
 
+![VisionAI Perception Console](docs/screenshot.png)
+<sub>The perception console showing real Gemini 3.5 Flash-Lite output for a CC0 post-hurricane dashcam frame.</sub>
+
 ![Object detection on a post-hurricane dashcam frame](docs/examples/detections_hazard.png)
-<sub>Real output of the 🎯 Detect workflow (Gemini 3.5 Flash-Lite) on a CC0 dashcam photo.</sub>
+<sub>Real output of the 🎯 Detect workflow on the same frame.</sub>
 
 ---
 
@@ -39,6 +42,7 @@ structured reasoning** for two automotive scenarios:
 - **Resilience.** Automatic retry with exponential backoff on rate limits and 5xx errors, and clear error messages in the UI.
 - **Measured, not guessed.** An evaluation tool scores risk accuracy, traffic-light accuracy and object recall against hand labels. It was used to find and fix a prompt weakness (see [Evaluation](#-evaluation)).
 - **Tested offline.** Unit tests use a fake provider, so CI runs without an API key. GitHub Actions runs `ruff` and `pytest`.
+- **Polished UI.** A custom design system in [`ui.py`](ui.py): animated 3D hero, glass panels, a HUD camera frame with a scanning line, 3D-tilt tiles, a risk gauge and one-click sample images. All model text is HTML-escaped before it is rendered.
 - **Three ways to use it:** Streamlit web UI, a CLI, or as a Python library.
 
 ## 🏗️ Architecture
@@ -225,7 +229,8 @@ streamlit run app.py              # choose "Ollama (local Llama)" in the sidebar
 
 ```
 gemini-vision-assistant/
-├── app.py                    # Streamlit UI
+├── app.py                    # Streamlit app (layout + workflows)
+├── ui.py                     # Design system: CSS + HTML components
 ├── cli.py                    # Command-line interface
 ├── vision_assistant/
 │   ├── assistant.py          # Workflows, chat session, JSON parsing
