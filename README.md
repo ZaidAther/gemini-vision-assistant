@@ -14,8 +14,14 @@ structured reasoning** for two automotive scenarios:
 
 > ⚠️ This is a portfolio and research demo, not a certified safety system. Don't use it to make real driving decisions.
 
+![Demo: driving scene, detection, in-cabin and reasoning workflows](docs/demo.gif)
+<sub>A tour of the perception console. Every result shown is real Gemini 3.5 Flash-Lite output on freely licensed photos.</sub>
+
+<details>
+<summary>Full-size screenshot</summary>
+
 ![VisionAI Perception Console](docs/screenshot.png)
-<sub>The perception console showing real Gemini 3.5 Flash-Lite output for a CC0 post-hurricane dashcam frame.</sub>
+</details>
 
 ![Object detection on a post-hurricane dashcam frame](docs/examples/detections_hazard.png)
 <sub>Real output of the 🎯 Detect workflow on the same frame.</sub>
